@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Static and Non-Static Methods Example</title>
+</head>
+
+<body>
+    <p id="info1"></p>
+    <p id="info2"></p>
+    <p id="info3"></p>
+    <p id="info4"></p>
+
+    <script>
+        class Person {
+            constructor(name, birthYear) {
+                this.name = name;
+                this.birthYear = birthYear;
+            }
+
+            getAge() {
+                let currentYear = new Date().getFullYear();
+                return currentYear - this.birthYear;
+            }
+
+            static message() {
+                return "Welcome to the system!";
+            }
+        }
+
+        class Student extends Person {
+            constructor(name, birthYear, grade) {
+                super(name, birthYear);
+                this.grade = grade;
+            }
+
+            getDetails() {
+                return `${this.name} is ${this.getAge()} years old and studies in grade ${this.grade}.`;
+            }
+
+            static school() {
+                return "School: Sunrise Public School";
+            }
+        }
+
+        let t1 = new Person("Tina", 2010);
+        document.getElementById("info1").innerHTML = `${t1.name} is ${t1.getAge()} years old.`;
+
+        let s1 = new Student("Hammad", 2013, 7);
+        let s2 = new Student("Umair", 2009, 10);
+
+        document.getElementById("info2").innerHTML = s1.getDetails();
+        document.getElementById("info3").innerHTML = s2.getDetails();
+
+        document.getElementById("info4").innerHTML = Person.message() + " | " + Student.school();
+    </script>
+</body>
+
+</html>
